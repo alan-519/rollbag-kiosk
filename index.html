@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
-<title>循環袋回收站</title>
+<title>Furl 捲捲循環袋回收站</title>
 <style>
 :root{
   --bg:#FBFAF7; --ink:#1F2123; --muted:#55585C; --y:#F5C21B; --track:#E4E0D8; --glass:#17191B;
@@ -220,7 +220,7 @@ var LANGS = [
 
 var T = {
 'zh-Hant':{
-  idle_title:'嗨！來歸還循環袋嗎？', idle_sub:'請將 QR-code 對準下方黃色方框', tap_start:'輕觸螢幕開始',
+  idle_title:'嗨！來歸還捲捲循環袋嗎？', idle_sub:'請將 QR-code 對準下方黃色方框', tap_start:'輕觸螢幕開始',
   scan_title:'請將循環袋上的 QR-code 對準黃色方框', cam_ask:'要開啟相機來掃描 QR-code 嗎？', yes:'是', no:'否',
   cam_declined:'需要開啟相機才能掃描。準備好了請按「是」。',
   cam_denied:'無法使用相機。請在瀏覽器設定中允許相機權限，再按「是」重試。',
@@ -232,7 +232,7 @@ var T = {
   rotate:'請將手機轉為橫向'
 },
 'zh-Hans':{
-  idle_title:'嗨！来归还循环袋吗？', idle_sub:'请将二维码对准下方黄色方框', tap_start:'轻触屏幕开始',
+  idle_title:'嗨！来归还卷卷循环袋吗？', idle_sub:'请将二维码对准下方黄色方框', tap_start:'轻触屏幕开始',
   scan_title:'请将循环袋上的二维码对准黄色方框', cam_ask:'要打开相机来扫描二维码吗？', yes:'是', no:'否',
   cam_declined:'需要打开相机才能扫描。准备好了请按“是”。',
   cam_denied:'无法使用相机。请在浏览器设置中允许相机权限，再按“是”重试。',
@@ -244,7 +244,7 @@ var T = {
   rotate:'请将手机横过来使用'
 },
 'en':{
-  idle_title:'Hi! Returning a reusable mailer?', idle_sub:'Hold the QR code up to the yellow frame below', tap_start:'Tap anywhere to start',
+  idle_title:'Hi! Returning a Furl mailer?', idle_sub:'Hold the QR code up to the yellow frame below', tap_start:'Tap anywhere to start',
   scan_title:'Hold the QR code on your mailer up to the yellow frame', cam_ask:'Turn on the camera to scan the QR code?', yes:'Yes', no:'No',
   cam_declined:'The camera is needed to scan. Tap “Yes” when you’re ready.',
   cam_denied:'Can’t use the camera. Allow camera access in your browser settings, then tap “Yes” to try again.',
@@ -256,7 +256,7 @@ var T = {
   rotate:'Please turn your phone sideways'
 },
 'hi':{
-  idle_title:'नमस्ते! दोबारा इस्तेमाल होने वाला बैग लौटाने आए हैं?', idle_sub:'QR कोड को नीचे दिए पीले फ़्रेम के सामने रखें', tap_start:'शुरू करने के लिए स्क्रीन पर कहीं भी टैप करें',
+  idle_title:'नमस्ते! Furl बैग लौटाने आए हैं?', idle_sub:'QR कोड को नीचे दिए पीले फ़्रेम के सामने रखें', tap_start:'शुरू करने के लिए स्क्रीन पर कहीं भी टैप करें',
   scan_title:'बैग पर लगे QR कोड को पीले फ़्रेम के सामने रखें', cam_ask:'QR कोड स्कैन करने के लिए कैमरा चालू करें?', yes:'हाँ', no:'नहीं',
   cam_declined:'स्कैन करने के लिए कैमरा ज़रूरी है। तैयार होने पर “हाँ” दबाएँ।',
   cam_denied:'कैमरा इस्तेमाल नहीं हो पा रहा। ब्राउज़र सेटिंग में कैमरे की अनुमति दें, फिर दोबारा “हाँ” दबाएँ।',
@@ -268,7 +268,7 @@ var T = {
   rotate:'कृपया फ़ोन को आड़ा घुमाएँ'
 },
 'es':{
-  idle_title:'¡Hola! ¿Vienes a devolver una bolsa reutilizable?', idle_sub:'Acerca el código QR al marco amarillo de abajo', tap_start:'Toca la pantalla para empezar',
+  idle_title:'¡Hola! ¿Vienes a devolver tu bolsa Furl?', idle_sub:'Acerca el código QR al marco amarillo de abajo', tap_start:'Toca la pantalla para empezar',
   scan_title:'Acerca el código QR de la bolsa al marco amarillo', cam_ask:'¿Activar la cámara para escanear el código QR?', yes:'Sí', no:'No',
   cam_declined:'Se necesita la cámara para escanear. Toca «Sí» cuando estés listo.',
   cam_denied:'No se puede usar la cámara. Permite el acceso en la configuración del navegador y toca «Sí» para reintentar.',
@@ -280,7 +280,7 @@ var T = {
   rotate:'Gira el teléfono en horizontal'
 },
 'ar':{
-  idle_title:'مرحبًا! هل جئت لإعادة الحقيبة القابلة لإعادة الاستخدام؟', idle_sub:'وجّه رمز QR نحو الإطار الأصفر في الأسفل', tap_start:'المس الشاشة للبدء',
+  idle_title:'مرحبًا! هل جئت لإعادة حقيبة Furl؟', idle_sub:'وجّه رمز QR نحو الإطار الأصفر في الأسفل', tap_start:'المس الشاشة للبدء',
   scan_title:'وجّه رمز QR الموجود على الحقيبة نحو الإطار الأصفر', cam_ask:'هل تريد تشغيل الكاميرا لمسح رمز QR؟', yes:'نعم', no:'لا',
   cam_declined:'يلزم تشغيل الكاميرا للمسح. اضغط «نعم» عندما تكون مستعدًا.',
   cam_denied:'تعذّر استخدام الكاميرا. اسمح بالوصول إليها من إعدادات المتصفح، ثم اضغط «نعم» للمحاولة مجددًا.',
@@ -292,7 +292,7 @@ var T = {
   rotate:'يُرجى تدوير الهاتف إلى الوضع الأفقي'
 },
 'fr':{
-  idle_title:'Bonjour ! Vous venez rendre un sac réutilisable ?', idle_sub:'Placez le code QR face au cadre jaune ci-dessous', tap_start:'Touchez l’écran pour commencer',
+  idle_title:'Bonjour ! Vous venez rendre votre sac Furl ?', idle_sub:'Placez le code QR face au cadre jaune ci-dessous', tap_start:'Touchez l’écran pour commencer',
   scan_title:'Placez le code QR du sac face au cadre jaune', cam_ask:'Activer l’appareil photo pour scanner le code QR ?', yes:'Oui', no:'Non',
   cam_declined:'L’appareil photo est nécessaire pour scanner. Touchez « Oui » quand vous êtes prêt.',
   cam_denied:'Impossible d’utiliser l’appareil photo. Autorisez-le dans les réglages du navigateur, puis touchez « Oui » pour réessayer.',
@@ -304,7 +304,7 @@ var T = {
   rotate:'Veuillez tourner votre téléphone à l’horizontale'
 },
 'bn':{
-  idle_title:'হ্যালো! পুনঃব্যবহারযোগ্য ব্যাগ ফেরত দিতে এসেছেন?', idle_sub:'QR কোডটি নিচের হলুদ ফ্রেমের সামনে ধরুন', tap_start:'শুরু করতে স্ক্রিনের যেকোনো জায়গায় ট্যাপ করুন',
+  idle_title:'হ্যালো! Furl ব্যাগ ফেরত দিতে এসেছেন?', idle_sub:'QR কোডটি নিচের হলুদ ফ্রেমের সামনে ধরুন', tap_start:'শুরু করতে স্ক্রিনের যেকোনো জায়গায় ট্যাপ করুন',
   scan_title:'ব্যাগের QR কোডটি হলুদ ফ্রেমের সামনে ধরুন', cam_ask:'QR কোড স্ক্যান করতে ক্যামেরা চালু করবেন?', yes:'হ্যাঁ', no:'না',
   cam_declined:'স্ক্যান করতে ক্যামেরা প্রয়োজন। প্রস্তুত হলে “হ্যাঁ” চাপুন।',
   cam_denied:'ক্যামেরা ব্যবহার করা যাচ্ছে না। ব্রাউজারের সেটিংসে ক্যামেরার অনুমতি দিন, তারপর আবার “হ্যাঁ” চাপুন।',
@@ -316,7 +316,7 @@ var T = {
   rotate:'অনুগ্রহ করে ফোনটি আড়াআড়ি করে ধরুন'
 },
 'pt':{
-  idle_title:'Olá! Veio devolver a sacola reutilizável?', idle_sub:'Aproxime o QR code da moldura amarela abaixo', tap_start:'Toque na tela para começar',
+  idle_title:'Olá! Veio devolver sua sacola Furl?', idle_sub:'Aproxime o QR code da moldura amarela abaixo', tap_start:'Toque na tela para começar',
   scan_title:'Aproxime o QR code da sacola da moldura amarela', cam_ask:'Ativar a câmera para escanear o QR code?', yes:'Sim', no:'Não',
   cam_declined:'A câmera é necessária para escanear. Toque em “Sim” quando estiver pronto.',
   cam_denied:'Não foi possível usar a câmera. Permita o acesso nas configurações do navegador e toque em “Sim” para tentar de novo.',
