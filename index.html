@@ -112,6 +112,21 @@ h1{font-size:clamp(20px,7.6*var(--vh),40px);line-height:1.25;font-weight:800;max
 .status{display:none;align-items:center;gap:10px;font-size:clamp(13px,4.2*var(--vh),20px);font-weight:700;margin-top:clamp(8px,3*var(--vh),18px)}
 .status .dot{width:10px;height:10px;border-radius:50%;background:var(--y);animation:pulse 1.2s ease-in-out infinite}
 #s-scan.cam-on .ask{display:none}
+.scan-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 22px;max-width:92vw}
+.btn-id{display:inline-flex;align-items:center;gap:8px;height:clamp(34px,9*var(--vh),46px);padding:0 16px 0 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;
+  font-size:clamp(13px,4*var(--vh),18px);font-weight:700;margin-top:clamp(8px,3*var(--vh),18px)}
+.btn-id svg{width:1.4em;height:1.4em;flex:none}
+/* id entry */
+#s-id{justify-content:flex-start;padding-top:calc(var(--sat) + 58px)}
+.id-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:clamp(10px,4*var(--vh),26px);flex-wrap:wrap}
+.id-box{display:flex;align-items:center;height:clamp(46px,13*var(--vh),68px);padding:0 16px;border:3px solid var(--ink);border-radius:16px;background:#fff;direction:ltr}
+.id-box:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px var(--y)}
+.id-pre{font-size:clamp(22px,7*var(--vh),34px);font-weight:800;color:var(--muted);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#idInput{width:4.6ch;border:0;outline:0;background:transparent;font:inherit;font-size:clamp(22px,7*var(--vh),34px);font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;-webkit-user-select:text;user-select:text}
+#idInput::placeholder{color:#C9C4BA}
+.btn-ok{background:var(--y)}
+.btn-ok:disabled{opacity:.4}
 #s-scan.cam-on .status{display:flex}
 
 /* rotate overlay */
@@ -166,14 +181,26 @@ h1{font-size:clamp(20px,7.6*var(--vh),40px);line-height:1.25;font-weight:800;max
         </span>
       </div>
       <div class="status"><span class="dot"></span><span data-t="scanning"></span></div>
+      <button class="btn-id" id="btnId" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2123" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h.5M8 14h8"/></svg><span data-t="use_id"></span></button>
+    </section>
+
+    <!-- id entry -->
+    <section class="screen" id="s-id">
+      <p class="scan-title" data-t="id_title"></p>
+      <p class="sub" data-t="id_sub"></p>
+      <form class="id-row" id="idForm" autocomplete="off">
+        <button class="btn btn-no" id="btnBack" type="button" data-t="id_back"></button>
+        <label class="id-box"><span class="id-pre">RB-</span><input id="idInput" type="text" inputmode="text" maxlength="8" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="XXXX" aria-label="ID"></label>
+        <button class="btn btn-ok" id="btnIdOk" type="submit" data-t="id_ok" disabled></button>
+      </form>
     </section>
 
     <!-- error -->
     <section class="screen" id="s-error">
       <div class="badge b-w"><svg viewBox="0 0 40 40" fill="none" stroke="#1F2123" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 36 34H4z"/><path d="M20 16v8M20 29v.5"/></svg></div>
-      <h1 data-t="err_title"></h1>
-      <p class="sub" data-t="err_sub"></p>
-      <p class="hint" data-t="tap_retry"></p>
+      <h1 id="errTitle"></h1>
+      <p class="sub" id="errSub"></p>
+      <p class="hint" id="errHint"></p>
     </section>
 
     <!-- success -->
@@ -183,7 +210,6 @@ h1{font-size:clamp(20px,7.6*var(--vh),40px);line-height:1.25;font-weight:800;max
       <p class="sub" id="okSub"></p>
       <div class="bar-wrap">
         <div class="bar"><div class="bar-fill" id="barFill"></div></div>
-        <div class="bar-label" id="barLabel"></div>
       </div>
       <p class="hint" data-t="tap_drop"></p>
     </section>
@@ -232,9 +258,10 @@ var T = {
   cam_unsupported:'這個瀏覽器無法開啟相機，請改用 Safari 或 Chrome 開啟。',
   scanning:'掃描中…',
   err_title:'QR-code 讀取失敗', err_sub:'請將 QR-code 對準黃色方框再試一次', tap_retry:'輕觸螢幕重新掃描',
-  ok_top:'已讀取 · 袋號末四碼 {code}', ok_title:'讀取成功！請放進黃色投入口', ok_sub:'請在 {s} 秒內投入回收口', ok_left:'剩餘 {n} 秒', tap_drop:'輕觸螢幕完成投入',
+  ok_top:'已讀取 · 袋號末四碼 {code}', ok_title:'讀取成功！請投入黃色回收口', ok_sub:'請在 {s} 秒內投入回收口', ok_left:'剩餘 {n} 秒', tap_drop:'輕觸螢幕完成投入',
   done_top:'循環袋歸還', done_title:'歸還完成，謝謝你！', done_sub:'回饋已自動入帳',
-  rotate:'請將手機轉為橫向'
+  rotate:'請將手機轉為橫向',
+  use_id:'輸入編號歸還', id_title:'請輸入循環袋上的編號', id_sub:'編號印在袋底 QR-code 旁，RB- 後面的 4 碼', id_ok:'確認', id_back:'返回掃描', iderr_title:'找不到這個編號', iderr_sub:'請確認袋底的編號後再輸入一次', tap_reenter:'輕觸螢幕重新輸入'
 },
 'zh-Hans':{
   idle_title:'嗨！来归还卷卷循环袋吗？', idle_sub:'请将二维码对准下方黄色方框', tap_start:'轻触屏幕开始',
@@ -244,9 +271,10 @@ var T = {
   cam_unsupported:'此浏览器无法打开相机，请改用 Safari 或 Chrome 打开。',
   scanning:'扫描中…',
   err_title:'二维码读取失败', err_sub:'请将二维码对准黄色方框再试一次', tap_retry:'轻触屏幕重新扫描',
-  ok_top:'已读取 · 袋号末四位 {code}', ok_title:'读取成功！请放进黄色投入口', ok_sub:'请在 {s} 秒内投入回收口', ok_left:'剩余 {n} 秒', tap_drop:'轻触屏幕完成投入',
+  ok_top:'已读取 · 袋号末四位 {code}', ok_title:'读取成功！请投入黄色回收口', ok_sub:'请在 {s} 秒内投入回收口', ok_left:'剩余 {n} 秒', tap_drop:'轻触屏幕完成投入',
   done_top:'循环袋归还', done_title:'归还完成，谢谢你！', done_sub:'奖励已自动到账',
-  rotate:'请将手机横过来使用'
+  rotate:'请将手机横过来使用',
+  use_id:'输入编号归还', id_title:'请输入循环袋上的编号', id_sub:'编号印在袋底二维码旁，RB- 后面的 4 位', id_ok:'确认', id_back:'返回扫描', iderr_title:'找不到这个编号', iderr_sub:'请确认袋底的编号后再输入一次', tap_reenter:'轻触屏幕重新输入'
 },
 'en':{
   idle_title:'Hi! Returning a Furl mailer?', idle_sub:'Hold the QR code up to the yellow frame below', tap_start:'Tap anywhere to start',
@@ -258,7 +286,8 @@ var T = {
   err_title:'Couldn’t read the QR code', err_sub:'Line up the QR code with the yellow frame and try again', tap_retry:'Tap anywhere to scan again',
   ok_top:'Scanned · Mailer ID ends in {code}', ok_title:'Got it! Drop the mailer into the yellow slot', ok_sub:'Drop it in within {s} seconds', ok_left:'{n} s left', tap_drop:'Tap anywhere once the mailer is in',
   done_top:'Mailer return', done_title:'Returned. Thank you!', done_sub:'Your reward has been added to your account',
-  rotate:'Please turn your phone sideways'
+  rotate:'Please turn your phone sideways',
+  use_id:'Enter mailer ID', id_title:'Enter the ID printed on your mailer', id_sub:'The 4 characters after RB-, next to the QR code on the bottom', id_ok:'Confirm', id_back:'Back to scan', iderr_title:'We couldn’t find that ID', iderr_sub:'Check the ID on the bottom of the mailer and try again', tap_reenter:'Tap anywhere to try again'
 },
 'hi':{
   idle_title:'नमस्ते! Furl बैग लौटाने आए हैं?', idle_sub:'QR कोड को नीचे दिए पीले फ़्रेम के सामने रखें', tap_start:'शुरू करने के लिए स्क्रीन पर कहीं भी टैप करें',
@@ -270,7 +299,8 @@ var T = {
   err_title:'QR कोड पढ़ा नहीं जा सका', err_sub:'QR कोड को पीले फ़्रेम में रखकर फिर से कोशिश करें', tap_retry:'फिर से स्कैन करने के लिए स्क्रीन पर टैप करें',
   ok_top:'स्कैन हो गया · बैग आईडी के आख़िरी चार अक्षर {code}', ok_title:'स्कैन सफल! बैग को पीले स्लॉट में डालें', ok_sub:'{s} सेकंड के भीतर बैग डालें', ok_left:'{n} सेकंड बाकी', tap_drop:'बैग डालने के बाद स्क्रीन पर टैप करें',
   done_top:'बैग वापसी', done_title:'वापसी पूरी हुई, धन्यवाद!', done_sub:'आपका इनाम आपके खाते में जोड़ दिया गया है',
-  rotate:'कृपया फ़ोन को आड़ा घुमाएँ'
+  rotate:'कृपया फ़ोन को आड़ा घुमाएँ',
+  use_id:'बैग आईडी डालें', id_title:'बैग पर छपी आईडी डालें', id_sub:'बैग के नीचे QR कोड के पास, RB- के बाद के 4 अक्षर', id_ok:'पुष्टि करें', id_back:'स्कैन पर वापस', iderr_title:'यह आईडी नहीं मिली', iderr_sub:'बैग के नीचे लिखी आईडी जाँचकर फिर से डालें', tap_reenter:'फिर से डालने के लिए स्क्रीन पर टैप करें'
 },
 'es':{
   idle_title:'¡Hola! ¿Vienes a devolver tu bolsa Furl?', idle_sub:'Acerca el código QR al marco amarillo de abajo', tap_start:'Toca la pantalla para empezar',
@@ -282,7 +312,8 @@ var T = {
   err_title:'No se pudo leer el código QR', err_sub:'Alinea el código QR con el marco amarillo e inténtalo de nuevo', tap_retry:'Toca la pantalla para volver a escanear',
   ok_top:'Leído · La bolsa termina en {code}', ok_title:'¡Listo! Deja la bolsa en la ranura amarilla', ok_sub:'Deposítala en menos de {s} segundos', ok_left:'Quedan {n} s', tap_drop:'Toca la pantalla cuando la hayas depositado',
   done_top:'Devolución de bolsa', done_title:'¡Devolución completada, gracias!', done_sub:'Tu recompensa ya se añadió a tu cuenta',
-  rotate:'Gira el teléfono en horizontal'
+  rotate:'Gira el teléfono en horizontal',
+  use_id:'Introducir el código', id_title:'Introduce el código impreso en la bolsa', id_sub:'Los 4 caracteres después de RB-, junto al código QR de la base', id_ok:'Confirmar', id_back:'Volver a escanear', iderr_title:'No encontramos ese código', iderr_sub:'Revisa el código en la base de la bolsa e inténtalo de nuevo', tap_reenter:'Toca la pantalla para volver a intentarlo'
 },
 'ar':{
   idle_title:'مرحبًا! هل جئت لإعادة حقيبة Furl؟', idle_sub:'وجّه رمز QR نحو الإطار الأصفر في الأسفل', tap_start:'المس الشاشة للبدء',
@@ -294,7 +325,8 @@ var T = {
   err_title:'تعذّرت قراءة رمز QR', err_sub:'ضع رمز QR داخل الإطار الأصفر وحاول مرة أخرى', tap_retry:'المس الشاشة لإعادة المسح',
   ok_top:'تمت القراءة · آخر أربعة أحرف من رقم الحقيبة {code}', ok_title:'تمت القراءة بنجاح! ضع الحقيبة في الفتحة الصفراء', ok_sub:'ضعها خلال {s} ثانية', ok_left:'متبقٍّ {n} ثانية', tap_drop:'المس الشاشة بعد وضع الحقيبة',
   done_top:'إعادة الحقيبة', done_title:'تمت الإعادة، شكرًا لك!', done_sub:'أُضيفت مكافأتك إلى حسابك تلقائيًا',
-  rotate:'يُرجى تدوير الهاتف إلى الوضع الأفقي'
+  rotate:'يُرجى تدوير الهاتف إلى الوضع الأفقي',
+  use_id:'أدخل رقم الحقيبة', id_title:'أدخل الرقم المطبوع على الحقيبة', id_sub:'الأحرف الأربعة بعد ⁦RB-⁩، بجوار رمز QR أسفل الحقيبة', id_ok:'تأكيد', id_back:'العودة إلى المسح', iderr_title:'لم نعثر على هذا الرقم', iderr_sub:'تحقّق من الرقم أسفل الحقيبة وحاول مرة أخرى', tap_reenter:'المس الشاشة لإعادة الإدخال'
 },
 'fr':{
   idle_title:'Bonjour ! Vous venez rendre votre sac Furl ?', idle_sub:'Placez le code QR face au cadre jaune ci-dessous', tap_start:'Touchez l’écran pour commencer',
@@ -306,7 +338,8 @@ var T = {
   err_title:'Impossible de lire le code QR', err_sub:'Alignez le code QR avec le cadre jaune et réessayez', tap_retry:'Touchez l’écran pour scanner à nouveau',
   ok_top:'Lu · Sac se terminant par {code}', ok_title:'C’est bon ! Déposez le sac dans la fente jaune', ok_sub:'Déposez-le dans les {s} secondes', ok_left:'Encore {n} s', tap_drop:'Touchez l’écran une fois le sac déposé',
   done_top:'Retour du sac', done_title:'Retour terminé, merci !', done_sub:'Votre récompense a été ajoutée à votre compte',
-  rotate:'Veuillez tourner votre téléphone à l’horizontale'
+  rotate:'Veuillez tourner votre téléphone à l’horizontale',
+  use_id:'Saisir le numéro', id_title:'Saisissez le numéro imprimé sur le sac', id_sub:'Les 4 caractères après RB-, à côté du code QR sous le sac', id_ok:'Valider', id_back:'Retour au scan', iderr_title:'Numéro introuvable', iderr_sub:'Vérifiez le numéro sous le sac et réessayez', tap_reenter:'Touchez l’écran pour réessayer'
 },
 'bn':{
   idle_title:'হ্যালো! Furl ব্যাগ ফেরত দিতে এসেছেন?', idle_sub:'QR কোডটি নিচের হলুদ ফ্রেমের সামনে ধরুন', tap_start:'শুরু করতে স্ক্রিনের যেকোনো জায়গায় ট্যাপ করুন',
@@ -318,7 +351,8 @@ var T = {
   err_title:'QR কোড পড়া যায়নি', err_sub:'QR কোডটি হলুদ ফ্রেমে রেখে আবার চেষ্টা করুন', tap_retry:'আবার স্ক্যান করতে স্ক্রিনে ট্যাপ করুন',
   ok_top:'পড়া হয়েছে · ব্যাগ আইডির শেষ চারটি অক্ষর {code}', ok_title:'সফলভাবে পড়া হয়েছে! ব্যাগটি হলুদ স্লটে দিন', ok_sub:'{s} সেকেন্ডের মধ্যে ব্যাগটি দিন', ok_left:'আর {n} সেকেন্ড বাকি', tap_drop:'ব্যাগ দেওয়ার পর স্ক্রিনে ট্যাপ করুন',
   done_top:'ব্যাগ ফেরত', done_title:'ফেরত সম্পন্ন, ধন্যবাদ!', done_sub:'আপনার পুরস্কার স্বয়ংক্রিয়ভাবে অ্যাকাউন্টে যোগ হয়েছে',
-  rotate:'অনুগ্রহ করে ফোনটি আড়াআড়ি করে ধরুন'
+  rotate:'অনুগ্রহ করে ফোনটি আড়াআড়ি করে ধরুন',
+  use_id:'ব্যাগ আইডি লিখুন', id_title:'ব্যাগে ছাপা আইডিটি লিখুন', id_sub:'ব্যাগের নিচে QR কোডের পাশে, RB- এর পরের ৪টি অক্ষর', id_ok:'নিশ্চিত করুন', id_back:'স্ক্যানে ফিরে যান', iderr_title:'এই আইডিটি পাওয়া যায়নি', iderr_sub:'ব্যাগের নিচের আইডিটি দেখে আবার লিখুন', tap_reenter:'আবার লিখতে স্ক্রিনে ট্যাপ করুন'
 },
 'pt':{
   idle_title:'Olá! Veio devolver sua sacola Furl?', idle_sub:'Aproxime o QR code da moldura amarela abaixo', tap_start:'Toque na tela para começar',
@@ -330,16 +364,18 @@ var T = {
   err_title:'Não foi possível ler o QR code', err_sub:'Alinhe o QR code com a moldura amarela e tente novamente', tap_retry:'Toque na tela para escanear de novo',
   ok_top:'Lido · Sacola termina em {code}', ok_title:'Pronto! Coloque a sacola na abertura amarela', ok_sub:'Coloque em até {s} segundos', ok_left:'Faltam {n} s', tap_drop:'Toque na tela depois de colocar a sacola',
   done_top:'Devolução da sacola', done_title:'Devolução concluída, obrigado!', done_sub:'Sua recompensa já foi adicionada à sua conta',
-  rotate:'Gire o celular para a horizontal'
+  rotate:'Gire o celular para a horizontal',
+  use_id:'Digitar o código', id_title:'Digite o código impresso na sacola', id_sub:'Os 4 caracteres depois de RB-, ao lado do QR code no fundo', id_ok:'Confirmar', id_back:'Voltar para escanear', iderr_title:'Não encontramos esse código', iderr_sub:'Confira o código no fundo da sacola e tente de novo', tap_reenter:'Toque na tela para tentar de novo'
 }
 };
 
 var $ = function(id){return document.getElementById(id);};
 var app=$('app'), content=$('content'), langEl=$('lang'), langBtn=$('langBtn'), langMenu=$('langMenu');
 var topText=$('topText'), video=$('video'), win=$('win'), cv=$('cv'), ctx=cv.getContext('2d',{willReadFrequently:true});
-var sScan=$('s-scan'), askText=$('askText');
+var sScan=$('s-scan'), askText=$('askText'), idInput=$('idInput'), btnIdOk=$('btnIdOk');
 
-var lang='zh-Hant', state='idle', validCount=0, camGranted=false, stream=null, scanTimer=null, askKey='cam_ask';
+var errFrom='scan';
+var lang='zh-Hant', state='idle', camGranted=false, stream=null, scanTimer=null, askKey='cam_ask';
 var cdStart=0, cdRaf=0, lastN=-1, audio=null;
 
 function cur(){for(var i=0;i<LANGS.length;i++) if(LANGS[i].code===lang) return LANGS[i]; return LANGS[0];}
@@ -373,7 +409,8 @@ function render(){
     if(el===askText) return; el.textContent=t(el.dataset.t);
   });
   askText.textContent=t(askKey); askText.classList.toggle('note',askKey!=='cam_ask');
-  $('okSub').textContent=t('ok_sub',{s:fmt(COUNTDOWN_MS/1000)});
+  var ek=errFrom==='id'?['iderr_title','iderr_sub','tap_reenter']:['err_title','err_sub','tap_retry'];
+  $('errTitle').textContent=t(ek[0]); $('errSub').textContent=t(ek[1]); $('errHint').textContent=t(ek[2]);
   if(state==='ok') topText.textContent=t('ok_top',{code:BAG_ID.slice(-4)});
   else if(state==='done') topText.textContent='';
   else topText.textContent='';
@@ -453,19 +490,30 @@ function tick(){
   var code=window.jsQR(img.data,w,h,{inversionAttempts:'attemptBoth'});
   if(code&&code.data) onCode(code.data.trim());
 }
+var lastBad='', lastBadAt=0;
 function onCode(data){
+  /* after an error, ignore the same wrong code for a moment so the screen doesn't bounce straight back */
+  if(data!==BAG_ID && data===lastBad && performance.now()-lastBadAt<3000) return;
   stopScan();
-  if(data===BAG_ID){
-    validCount++;
-    if(validCount===1){ sfx('err'); go('error'); }
-    else { sfx('beep'); go('ok'); }
-  } else { sfx('err'); go('error'); }
+  if(data===BAG_ID){ sfx('beep'); go('ok'); }
+  else { lastBad=data; errFrom='scan'; sfx('err'); go('error'); }
 }
+
+/* ---------- mailer ID entry ---------- */
+function cleanId(v){ v=String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,''); if(v.length>4&&v.indexOf('RB')===0) v=v.slice(2); return v; }
+idInput.addEventListener('input',function(){ btnIdOk.disabled=cleanId(idInput.value).length!==4; });
+$('idForm').addEventListener('submit',function(e){
+  e.preventDefault(); ensureAudio();
+  var v=cleanId(idInput.value); if(v.length!==4) return;
+  try{idInput.blur();}catch(err){}
+  if('RB-'+v===BAG_ID){ sfx('beep'); go('ok'); }
+  else { errFrom='id'; sfx('err'); go('error'); }
+});
 
 /* ---------- countdown ---------- */
 function updateLabel(force){
   var left=Math.max(0,COUNTDOWN_MS-(performance.now()-cdStart)), n=Math.ceil(left/1000);
-  if(force||n!==lastN){ lastN=n; $('barLabel').textContent=t('ok_left',{n:fmt(n)}); }
+  if(force||n!==lastN){ lastN=n; $('okSub').textContent=t('ok_left',{n:fmt(n)}); }
   $('barFill').style.transform='scaleX('+(left/COUNTDOWN_MS)+')';
   return left;
 }
@@ -477,13 +525,14 @@ function startCountdown(){
 function stopCountdown(){ if(cdRaf) cancelAnimationFrame(cdRaf); cdRaf=0; }
 
 /* ---------- state machine ---------- */
-var SCREENS={idle:'s-idle',scan:'s-scan',error:'s-error',ok:'s-ok',done:'s-done'};
+var SCREENS={idle:'s-idle',scan:'s-scan',id:'s-id',error:'s-error',ok:'s-ok',done:'s-done'};
 function go(next){
   var prev=state; state=next;
   Object.keys(SCREENS).forEach(function(k){$(SCREENS[k]).classList.toggle('active',k===next);});
   if(prev==='ok'&&next!=='ok') stopCountdown();
-  if(next==='idle'){ stopCamera(); validCount=0; camGranted=false; setAsk('cam_ask'); }
+  if(next==='idle'){ stopCamera(); camGranted=false; setAsk('cam_ask'); errFrom='scan'; }
   if(next==='scan'){ if(camGranted) startCamera(); else { sScan.classList.remove('cam-on'); win.classList.remove('live'); } }
+  if(next==='id'){ stopScan(); idInput.value=''; btnIdOk.disabled=true; setTimeout(function(){ try{idInput.focus();}catch(e){} },60); }
   if(next==='error'){ stopScan(); }               /* keep the camera open so it can resume without asking again */
   if(next==='ok'){ stopCamera(); startCountdown(); }
   if(next==='done'){ stopCamera(); sfx('done'); }
@@ -495,10 +544,13 @@ app.addEventListener('click',function(e){
   ensureAudio(); goFull();
   if(langEl.classList.contains('open')){ closeMenu(); return; }
   if(state==='idle') go('scan');
-  else if(state==='error') go('scan');
+  else if(state==='error'){ lastBadAt=performance.now(); go(errFrom==='id'?'id':'scan'); }
   else if(state==='ok') go('done');
 });
 $('btnYes').addEventListener('click',function(e){ e.stopPropagation(); ensureAudio(); goFull(); closeMenu(); setAsk('cam_ask'); startCamera(); });
+$('btnId').addEventListener('click',function(e){ e.stopPropagation(); ensureAudio(); closeMenu(); go('id'); });
+$('btnBack').addEventListener('click',function(e){ e.stopPropagation(); closeMenu(); go('scan'); });
+$('s-id').addEventListener('click',function(e){ e.stopPropagation(); closeMenu(); });
 $('btnNo').addEventListener('click',function(e){ e.stopPropagation(); ensureAudio(); goFull(); closeMenu(); setAsk('cam_declined'); });
 
 /* release the camera when the page is hidden (e.g. back to home screen); resume when it comes back */
