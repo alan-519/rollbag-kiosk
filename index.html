@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00MCAtNDAgMTA4MCAxMDgwIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwIDAuMDApIHNjYWxlKDEuMDAxMDApIHRyYW5zbGF0ZSg1MDEuMDAgNTAxLjAwKSI+PHBhdGggZD0iTSAyODYuOCAtNDA5LjYgQSA1MDAgNTAwIDAgMSAwIC0yNzIuMyA0MTkuMyBMIC0yNjQgNDA2LjUgQSA4NC41IDg0LjUgMCAwIDAgLTI3MS4yIDMwNC45IEEgMzc3IDM3NyAwIDAgMSAtMzYwLjcgNSBMIC0yNiA1IEEgMTI2IDEyNiAwIDAgMCAxMDAgLTEyMSBMIDEwMCAtMTM1IEwgLTMxMS45IC0xMzUgQSAzNzcgMzc3IDAgMCAxIDk0LjEgLTMxMS4zIEEgMTY0LjcgMTY0LjcgMCAwIDAgMjY0LjUgLTM3Ny43IEwgMjg2LjggLTQwOS42IFoiIGZpbGw9IiMxRjIxMjMiLz48cGF0aCBkPSJNIDQ1My4yIC0yMTEuMyBBIDUwMCA1MDAgMCAwIDEgNDguNiA0OTcuNiBBIDIwIDIwIDAgMCAxIDI3LjkgNDcwLjkgQSAyNTAwMCAyNTAwMCAwIDAgMCAxMDkuOCAyNDAuOSBBIDE3LjUgMTcuNSAwIDAgMSAxNDIuMyAyMzkuNiBMIDE3NC41IDMxMS43IEEgMTcuNSAxNy41IDAgMCAwIDE5OC4zIDMyMC4yIEEgNDE5LjUgNDE5LjUgMCAwIDAgNDE5IC0xNTEuNCBBIDUwIDUwIDAgMCAxIDQ0Ni41IC0yMDguMiBMIDQ1My4yIC0yMTEuMyBaIiBmaWxsPSIjRjVDMjFCIi8+PC9nPjwvc3ZnPg==">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Furl 捲捲循環袋回收站</title>
 <style>
 :root{
@@ -39,6 +42,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .topbar{position:absolute;z-index:5;top:calc(var(--sat) + 10px);left:calc(var(--sal) + 16px);right:calc(var(--sar) + 14px);
   height:40px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
 .toptext{font-size:clamp(12px,3.4*var(--vh),16px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark{display:block;flex:none;height:clamp(18px,5.2*var(--vh),28px);width:auto}
 .lang{position:relative;pointer-events:auto;flex:none}
 .lang-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 5px;border:2px solid var(--ink);
   border-radius:999px;background:#fff;font-size:15px;font-weight:700;line-height:1;direction:ltr}
@@ -120,7 +125,7 @@ h1{font-size:clamp(20px,7.6*var(--vh),40px);line-height:1.25;font-weight:800;max
 <body>
 <div id="app">
   <div class="topbar">
-    <span class="toptext" id="topText"></span>
+    <div class="brand"><svg class="brand-mark" viewBox="0 0 297.3 100" role="img" aria-label="Furl"><g transform="translate(0.00 0.00)"><g transform="scale(0.10010) translate(501.00 501.00)"><path d="M 286.8 -409.6 A 500 500 0 1 0 -272.3 419.3 L -264 406.5 A 84.5 84.5 0 0 0 -271.2 304.9 A 377 377 0 0 1 -360.7 5 L -26 5 A 126 126 0 0 0 100 -121 L 100 -135 L -311.9 -135 A 377 377 0 0 1 94.1 -311.3 A 164.7 164.7 0 0 0 264.5 -377.7 L 286.8 -409.6 Z" fill="#1F2123"/><path d="M 453.2 -211.3 A 500 500 0 0 1 48.6 497.6 A 20 20 0 0 1 27.9 470.9 A 25000 25000 0 0 0 109.8 240.9 A 17.5 17.5 0 0 1 142.3 239.6 L 174.5 311.7 A 17.5 17.5 0 0 0 198.3 320.2 A 419.5 419.5 0 0 0 419 -151.4 A 50 50 0 0 1 446.5 -208.2 L 453.2 -211.3 Z" fill="#F5C21B"/></g><g transform="translate(142.20 19.00) scale(0.17465) translate(1.00 -145.00)"><path d="M30 444.8V235A60 60 0 0 1 90 175H207.5M30 322.5H179.1M856.9 200.2V444.8" fill="none" stroke="#1F2123" stroke-width="60" stroke-linejoin="miter"/><path d="M60 443.6L60 500L55.2 500A55.2 55.2 0 0 1 0 444.8L0 443.6ZM206.3 145L262.7 145L262.7 149.8A55.2 55.2 0 0 1 207.5 205L206.3 205ZM177.9 292.5L234.3 292.5L234.3 297.3A55.2 55.2 0 0 1 179.1 352.5L177.9 352.5ZM886.9 201.4L886.9 145L882.1 145A55.2 55.2 0 0 0 826.9 200.2L826.9 201.4ZM886.9 443.6L886.9 500L882.1 500A55.2 55.2 0 0 1 826.9 444.8L826.9 443.6Z" fill="#1F2123"/><path d="M325 339.8V390A80 80 0 0 0 405 470H405A80 80 0 0 0 485 390V324.5" fill="none" stroke="#F5C21B" stroke-width="60" stroke-linejoin="miter"/><path d="M515 325.7L515 269.3L510.2 269.3A55.2 55.2 0 0 0 455 324.5L455 325.7Z" fill="#F5C21B"/><path d="M378.3 340.8L325 270.3L271.7 340.8L325 340.8Z" fill="#F5C21B" stroke="#F5C21B" stroke-width="16" stroke-linejoin="round"/><path d="M698.4 364.8L784.9 346.2L743.5 268.1L720.9 316.4Z" fill="#FBFAF7" stroke="#FBFAF7" stroke-width="28" stroke-linejoin="round"/><path d="M579 452.6V385.3A86 86 0 0 1 701.4 307.3L720.9 316.4" fill="none" stroke="#F5C21B" stroke-width="60" stroke-linejoin="miter"/><path d="M609 451.4L609 500L596.4 500A47.4 47.4 0 0 1 549 452.6L549 451.4Z" fill="#F5C21B"/><path d="M698.4 364.8L784.9 346.2L743.5 268.1L720.9 316.4Z" fill="#F5C21B" stroke="#F5C21B" stroke-width="16" stroke-linejoin="round"/></g></g></svg><span class="toptext" id="topText"></span></div>
     <div class="lang" id="lang">
       <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F2123" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M3.8 6.8h16.4M3.8 17.2h16.4M12 2v20"/></svg>
