@@ -157,6 +157,7 @@ h1{font-size:clamp(20px,7.6*var(--vh),40px);line-height:1.25;font-weight:800;max
       <div class="badge b-y"><svg viewBox="0 0 40 40" fill="none" stroke="#1F2123" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="28" height="28" rx="5"/><path d="M12 12h6v6h-6zM24 12h4v4h-4zM12 24h4v4h-4zM23 23h5v5h-5z"/></svg></div>
       <h1 data-t="idle_title"></h1>
       <p class="sub" data-t="idle_sub"></p>
+      <button class="btn-id" id="btnIdIdle" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2123" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h.5M8 14h8"/></svg><span data-t="use_id"></span></button>
       <p class="hint" data-t="tap_start"></p>
     </section>
 
@@ -219,6 +220,7 @@ h1{font-size:clamp(20px,7.6*var(--vh),40px);line-height:1.25;font-weight:800;max
       <div class="badge b-k"><svg viewBox="0 0 40 40" fill="none" stroke="#F5C21B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21l7 7 15-16"/></svg></div>
       <h1 data-t="done_title"></h1>
       <p class="sub" data-t="done_sub"></p>
+      <p class="hint" data-t="tap_home"></p>
     </section>
   </div>
 </div>
@@ -251,7 +253,7 @@ var LANGS = [
 
 var T = {
 'zh-Hant':{
-  idle_title:'嗨！來歸還捲捲循環袋嗎？', idle_sub:'請將 QR-code 對準下方黃色方框', tap_start:'輕觸螢幕開始',
+  idle_title:'嗨！來歸還循環袋嗎？', idle_sub:'請將 QR-code 對準下方黃色方框', tap_start:'輕觸螢幕開始',
   scan_title:'請將循環袋上的 QR-code 對準黃色方框', cam_ask:'要開啟相機來掃描 QR-code 嗎？', yes:'是', no:'否',
   cam_declined:'需要開啟相機才能掃描。準備好了請按「是」。',
   cam_denied:'無法使用相機。請在瀏覽器設定中允許相機權限，再按「是」重試。',
@@ -261,10 +263,10 @@ var T = {
   ok_top:'已讀取 · 袋號末四碼 {code}', ok_title:'讀取成功！請投入黃色回收口', ok_sub:'請在 {s} 秒內投入回收口', ok_left:'剩餘 {n} 秒', tap_drop:'輕觸螢幕完成投入',
   done_top:'循環袋歸還', done_title:'歸還完成，謝謝你！', done_sub:'回饋已自動入帳',
   rotate:'請將手機轉為橫向',
-  use_id:'輸入編號歸還', id_title:'請輸入循環袋上的編號', id_sub:'編號印在袋底 QR-code 旁，RB- 後面的 4 碼', id_ok:'確認', id_back:'返回掃描', iderr_title:'找不到這個編號', iderr_sub:'請確認袋底的編號後再輸入一次', tap_reenter:'輕觸螢幕重新輸入'
+  use_id:'輸入編號歸還', id_title:'請輸入循環袋上的編號', id_sub:'編號印在袋底 QR-code 旁，RB- 後面的 4 碼', id_ok:'確認', id_back:'返回掃描', iderr_title:'找不到這個編號', iderr_sub:'請確認袋底的編號後再輸入一次', tap_reenter:'輕觸螢幕重新輸入', tap_home:'輕觸螢幕回到初始畫面'
 },
 'zh-Hans':{
-  idle_title:'嗨！来归还卷卷循环袋吗？', idle_sub:'请将二维码对准下方黄色方框', tap_start:'轻触屏幕开始',
+  idle_title:'嗨！来归还循环袋吗？', idle_sub:'请将二维码对准下方黄色方框', tap_start:'轻触屏幕开始',
   scan_title:'请将循环袋上的二维码对准黄色方框', cam_ask:'要打开相机来扫描二维码吗？', yes:'是', no:'否',
   cam_declined:'需要打开相机才能扫描。准备好了请按“是”。',
   cam_denied:'无法使用相机。请在浏览器设置中允许相机权限，再按“是”重试。',
@@ -274,7 +276,7 @@ var T = {
   ok_top:'已读取 · 袋号末四位 {code}', ok_title:'读取成功！请投入黄色回收口', ok_sub:'请在 {s} 秒内投入回收口', ok_left:'剩余 {n} 秒', tap_drop:'轻触屏幕完成投入',
   done_top:'循环袋归还', done_title:'归还完成，谢谢你！', done_sub:'奖励已自动到账',
   rotate:'请将手机横过来使用',
-  use_id:'输入编号归还', id_title:'请输入循环袋上的编号', id_sub:'编号印在袋底二维码旁，RB- 后面的 4 位', id_ok:'确认', id_back:'返回扫描', iderr_title:'找不到这个编号', iderr_sub:'请确认袋底的编号后再输入一次', tap_reenter:'轻触屏幕重新输入'
+  use_id:'输入编号归还', id_title:'请输入循环袋上的编号', id_sub:'编号印在袋底二维码旁，RB- 后面的 4 位', id_ok:'确认', id_back:'返回扫描', iderr_title:'找不到这个编号', iderr_sub:'请确认袋底的编号后再输入一次', tap_reenter:'轻触屏幕重新输入', tap_home:'轻触屏幕回到初始画面'
 },
 'en':{
   idle_title:'Hi! Returning a Furl mailer?', idle_sub:'Hold the QR code up to the yellow frame below', tap_start:'Tap anywhere to start',
@@ -287,7 +289,7 @@ var T = {
   ok_top:'Scanned · Mailer ID ends in {code}', ok_title:'Got it! Drop the mailer into the yellow slot', ok_sub:'Drop it in within {s} seconds', ok_left:'{n} s left', tap_drop:'Tap anywhere once the mailer is in',
   done_top:'Mailer return', done_title:'Returned. Thank you!', done_sub:'Your reward has been added to your account',
   rotate:'Please turn your phone sideways',
-  use_id:'Enter mailer ID', id_title:'Enter the ID printed on your mailer', id_sub:'The 4 characters after RB-, next to the QR code on the bottom', id_ok:'Confirm', id_back:'Back to scan', iderr_title:'We couldn’t find that ID', iderr_sub:'Check the ID on the bottom of the mailer and try again', tap_reenter:'Tap anywhere to try again'
+  use_id:'Enter mailer ID', id_title:'Enter the ID printed on your mailer', id_sub:'The 4 characters after RB-, next to the QR code on the bottom', id_ok:'Confirm', id_back:'Back to scan', iderr_title:'We couldn’t find that ID', iderr_sub:'Check the ID on the bottom of the mailer and try again', tap_reenter:'Tap anywhere to try again', tap_home:'Tap anywhere to start over'
 },
 'hi':{
   idle_title:'नमस्ते! Furl बैग लौटाने आए हैं?', idle_sub:'QR कोड को नीचे दिए पीले फ़्रेम के सामने रखें', tap_start:'शुरू करने के लिए स्क्रीन पर कहीं भी टैप करें',
@@ -300,7 +302,7 @@ var T = {
   ok_top:'स्कैन हो गया · बैग आईडी के आख़िरी चार अक्षर {code}', ok_title:'स्कैन सफल! बैग को पीले स्लॉट में डालें', ok_sub:'{s} सेकंड के भीतर बैग डालें', ok_left:'{n} सेकंड बाकी', tap_drop:'बैग डालने के बाद स्क्रीन पर टैप करें',
   done_top:'बैग वापसी', done_title:'वापसी पूरी हुई, धन्यवाद!', done_sub:'आपका इनाम आपके खाते में जोड़ दिया गया है',
   rotate:'कृपया फ़ोन को आड़ा घुमाएँ',
-  use_id:'बैग आईडी डालें', id_title:'बैग पर छपी आईडी डालें', id_sub:'बैग के नीचे QR कोड के पास, RB- के बाद के 4 अक्षर', id_ok:'पुष्टि करें', id_back:'स्कैन पर वापस', iderr_title:'यह आईडी नहीं मिली', iderr_sub:'बैग के नीचे लिखी आईडी जाँचकर फिर से डालें', tap_reenter:'फिर से डालने के लिए स्क्रीन पर टैप करें'
+  use_id:'बैग आईडी डालें', id_title:'बैग पर छपी आईडी डालें', id_sub:'बैग के नीचे QR कोड के पास, RB- के बाद के 4 अक्षर', id_ok:'पुष्टि करें', id_back:'स्कैन पर वापस', iderr_title:'यह आईडी नहीं मिली', iderr_sub:'बैग के नीचे लिखी आईडी जाँचकर फिर से डालें', tap_reenter:'फिर से डालने के लिए स्क्रीन पर टैप करें', tap_home:'फिर से शुरू करने के लिए स्क्रीन पर टैप करें'
 },
 'es':{
   idle_title:'¡Hola! ¿Vienes a devolver tu bolsa Furl?', idle_sub:'Acerca el código QR al marco amarillo de abajo', tap_start:'Toca la pantalla para empezar',
@@ -313,7 +315,7 @@ var T = {
   ok_top:'Leído · La bolsa termina en {code}', ok_title:'¡Listo! Deja la bolsa en la ranura amarilla', ok_sub:'Deposítala en menos de {s} segundos', ok_left:'Quedan {n} s', tap_drop:'Toca la pantalla cuando la hayas depositado',
   done_top:'Devolución de bolsa', done_title:'¡Devolución completada, gracias!', done_sub:'Tu recompensa ya se añadió a tu cuenta',
   rotate:'Gira el teléfono en horizontal',
-  use_id:'Introducir el código', id_title:'Introduce el código impreso en la bolsa', id_sub:'Los 4 caracteres después de RB-, junto al código QR de la base', id_ok:'Confirmar', id_back:'Volver a escanear', iderr_title:'No encontramos ese código', iderr_sub:'Revisa el código en la base de la bolsa e inténtalo de nuevo', tap_reenter:'Toca la pantalla para volver a intentarlo'
+  use_id:'Introducir el código', id_title:'Introduce el código impreso en la bolsa', id_sub:'Los 4 caracteres después de RB-, junto al código QR de la base', id_ok:'Confirmar', id_back:'Volver a escanear', iderr_title:'No encontramos ese código', iderr_sub:'Revisa el código en la base de la bolsa e inténtalo de nuevo', tap_reenter:'Toca la pantalla para volver a intentarlo', tap_home:'Toca la pantalla para volver al inicio'
 },
 'ar':{
   idle_title:'مرحبًا! هل جئت لإعادة حقيبة Furl؟', idle_sub:'وجّه رمز QR نحو الإطار الأصفر في الأسفل', tap_start:'المس الشاشة للبدء',
@@ -326,7 +328,7 @@ var T = {
   ok_top:'تمت القراءة · آخر أربعة أحرف من رقم الحقيبة {code}', ok_title:'تمت القراءة بنجاح! ضع الحقيبة في الفتحة الصفراء', ok_sub:'ضعها خلال {s} ثانية', ok_left:'متبقٍّ {n} ثانية', tap_drop:'المس الشاشة بعد وضع الحقيبة',
   done_top:'إعادة الحقيبة', done_title:'تمت الإعادة، شكرًا لك!', done_sub:'أُضيفت مكافأتك إلى حسابك تلقائيًا',
   rotate:'يُرجى تدوير الهاتف إلى الوضع الأفقي',
-  use_id:'أدخل رقم الحقيبة', id_title:'أدخل الرقم المطبوع على الحقيبة', id_sub:'الأحرف الأربعة بعد ⁦RB-⁩، بجوار رمز QR أسفل الحقيبة', id_ok:'تأكيد', id_back:'العودة إلى المسح', iderr_title:'لم نعثر على هذا الرقم', iderr_sub:'تحقّق من الرقم أسفل الحقيبة وحاول مرة أخرى', tap_reenter:'المس الشاشة لإعادة الإدخال'
+  use_id:'أدخل رقم الحقيبة', id_title:'أدخل الرقم المطبوع على الحقيبة', id_sub:'الأحرف الأربعة بعد ⁦RB-⁩، بجوار رمز QR أسفل الحقيبة', id_ok:'تأكيد', id_back:'العودة إلى المسح', iderr_title:'لم نعثر على هذا الرقم', iderr_sub:'تحقّق من الرقم أسفل الحقيبة وحاول مرة أخرى', tap_reenter:'المس الشاشة لإعادة الإدخال', tap_home:'المس الشاشة للعودة إلى البداية'
 },
 'fr':{
   idle_title:'Bonjour ! Vous venez rendre votre sac Furl ?', idle_sub:'Placez le code QR face au cadre jaune ci-dessous', tap_start:'Touchez l’écran pour commencer',
@@ -339,7 +341,7 @@ var T = {
   ok_top:'Lu · Sac se terminant par {code}', ok_title:'C’est bon ! Déposez le sac dans la fente jaune', ok_sub:'Déposez-le dans les {s} secondes', ok_left:'Encore {n} s', tap_drop:'Touchez l’écran une fois le sac déposé',
   done_top:'Retour du sac', done_title:'Retour terminé, merci !', done_sub:'Votre récompense a été ajoutée à votre compte',
   rotate:'Veuillez tourner votre téléphone à l’horizontale',
-  use_id:'Saisir le numéro', id_title:'Saisissez le numéro imprimé sur le sac', id_sub:'Les 4 caractères après RB-, à côté du code QR sous le sac', id_ok:'Valider', id_back:'Retour au scan', iderr_title:'Numéro introuvable', iderr_sub:'Vérifiez le numéro sous le sac et réessayez', tap_reenter:'Touchez l’écran pour réessayer'
+  use_id:'Saisir le numéro', id_title:'Saisissez le numéro imprimé sur le sac', id_sub:'Les 4 caractères après RB-, à côté du code QR sous le sac', id_ok:'Valider', id_back:'Retour au scan', iderr_title:'Numéro introuvable', iderr_sub:'Vérifiez le numéro sous le sac et réessayez', tap_reenter:'Touchez l’écran pour réessayer', tap_home:'Touchez l’écran pour revenir au début'
 },
 'bn':{
   idle_title:'হ্যালো! Furl ব্যাগ ফেরত দিতে এসেছেন?', idle_sub:'QR কোডটি নিচের হলুদ ফ্রেমের সামনে ধরুন', tap_start:'শুরু করতে স্ক্রিনের যেকোনো জায়গায় ট্যাপ করুন',
@@ -352,7 +354,7 @@ var T = {
   ok_top:'পড়া হয়েছে · ব্যাগ আইডির শেষ চারটি অক্ষর {code}', ok_title:'সফলভাবে পড়া হয়েছে! ব্যাগটি হলুদ স্লটে দিন', ok_sub:'{s} সেকেন্ডের মধ্যে ব্যাগটি দিন', ok_left:'আর {n} সেকেন্ড বাকি', tap_drop:'ব্যাগ দেওয়ার পর স্ক্রিনে ট্যাপ করুন',
   done_top:'ব্যাগ ফেরত', done_title:'ফেরত সম্পন্ন, ধন্যবাদ!', done_sub:'আপনার পুরস্কার স্বয়ংক্রিয়ভাবে অ্যাকাউন্টে যোগ হয়েছে',
   rotate:'অনুগ্রহ করে ফোনটি আড়াআড়ি করে ধরুন',
-  use_id:'ব্যাগ আইডি লিখুন', id_title:'ব্যাগে ছাপা আইডিটি লিখুন', id_sub:'ব্যাগের নিচে QR কোডের পাশে, RB- এর পরের ৪টি অক্ষর', id_ok:'নিশ্চিত করুন', id_back:'স্ক্যানে ফিরে যান', iderr_title:'এই আইডিটি পাওয়া যায়নি', iderr_sub:'ব্যাগের নিচের আইডিটি দেখে আবার লিখুন', tap_reenter:'আবার লিখতে স্ক্রিনে ট্যাপ করুন'
+  use_id:'ব্যাগ আইডি লিখুন', id_title:'ব্যাগে ছাপা আইডিটি লিখুন', id_sub:'ব্যাগের নিচে QR কোডের পাশে, RB- এর পরের ৪টি অক্ষর', id_ok:'নিশ্চিত করুন', id_back:'স্ক্যানে ফিরে যান', iderr_title:'এই আইডিটি পাওয়া যায়নি', iderr_sub:'ব্যাগের নিচের আইডিটি দেখে আবার লিখুন', tap_reenter:'আবার লিখতে স্ক্রিনে ট্যাপ করুন', tap_home:'শুরুতে ফিরতে স্ক্রিনে ট্যাপ করুন'
 },
 'pt':{
   idle_title:'Olá! Veio devolver sua sacola Furl?', idle_sub:'Aproxime o QR code da moldura amarela abaixo', tap_start:'Toque na tela para começar',
@@ -365,7 +367,7 @@ var T = {
   ok_top:'Lido · Sacola termina em {code}', ok_title:'Pronto! Coloque a sacola na abertura amarela', ok_sub:'Coloque em até {s} segundos', ok_left:'Faltam {n} s', tap_drop:'Toque na tela depois de colocar a sacola',
   done_top:'Devolução da sacola', done_title:'Devolução concluída, obrigado!', done_sub:'Sua recompensa já foi adicionada à sua conta',
   rotate:'Gire o celular para a horizontal',
-  use_id:'Digitar o código', id_title:'Digite o código impresso na sacola', id_sub:'Os 4 caracteres depois de RB-, ao lado do QR code no fundo', id_ok:'Confirmar', id_back:'Voltar para escanear', iderr_title:'Não encontramos esse código', iderr_sub:'Confira o código no fundo da sacola e tente de novo', tap_reenter:'Toque na tela para tentar de novo'
+  use_id:'Digitar o código', id_title:'Digite o código impresso na sacola', id_sub:'Os 4 caracteres depois de RB-, ao lado do QR code no fundo', id_ok:'Confirmar', id_back:'Voltar para escanear', iderr_title:'Não encontramos esse código', iderr_sub:'Confira o código no fundo da sacola e tente de novo', tap_reenter:'Toque na tela para tentar de novo', tap_home:'Toque na tela para voltar ao início'
 }
 };
 
@@ -546,9 +548,11 @@ app.addEventListener('click',function(e){
   if(state==='idle') go('scan');
   else if(state==='error'){ lastBadAt=performance.now(); go(errFrom==='id'?'id':'scan'); }
   else if(state==='ok') go('done');
+  else if(state==='done') go('idle');
 });
 $('btnYes').addEventListener('click',function(e){ e.stopPropagation(); ensureAudio(); goFull(); closeMenu(); setAsk('cam_ask'); startCamera(); });
 $('btnId').addEventListener('click',function(e){ e.stopPropagation(); ensureAudio(); closeMenu(); go('id'); });
+$('btnIdIdle').addEventListener('click',function(e){ e.stopPropagation(); ensureAudio(); goFull(); closeMenu(); go('id'); });
 $('btnBack').addEventListener('click',function(e){ e.stopPropagation(); closeMenu(); go('scan'); });
 $('s-id').addEventListener('click',function(e){ e.stopPropagation(); closeMenu(); });
 $('btnNo').addEventListener('click',function(e){ e.stopPropagation(); ensureAudio(); goFull(); closeMenu(); setAsk('cam_declined'); });
