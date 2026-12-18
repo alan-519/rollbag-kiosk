@@ -375,7 +375,7 @@ function render(){
   askText.textContent=t(askKey); askText.classList.toggle('note',askKey!=='cam_ask');
   $('okSub').textContent=t('ok_sub',{s:fmt(COUNTDOWN_MS/1000)});
   if(state==='ok') topText.textContent=t('ok_top',{code:BAG_ID.slice(-4)});
-  else if(state==='done') topText.textContent=t('done_top');
+  else if(state==='done') topText.textContent='';
   else topText.textContent='';
   if(state==='ok') updateLabel(true);
   document.title=t('idle_title');
